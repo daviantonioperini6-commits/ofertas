@@ -3,9 +3,10 @@
 <style>body{font-family:system-ui,sans-serif;max-width:520px;margin:40px auto;padding:0 16px;color:#222}
 code{display:block;word-break:break-all;background:#eee;padding:10px;border-radius:8px}</style></head><body>
 <h1>Conectando o TikTok ao robô…</h1>
-<p id="m">Se nada acontecer em alguns segundos, confirme que o robô está aberto neste computador.</p>
+<p id="m">Se nada acontecer em alguns segundos, clique no botão abaixo (o robô precisa estar aberto neste computador).</p>
+<p><a id="ir" href="#" style="display:inline-block;background:#fe2c55;color:#fff;padding:14px 22px;border-radius:10px;text-decoration:none;font-weight:700">✅ Terminar a conexão</a></p>
 <script>
 const p=new URLSearchParams(location.search);
-if(p.get('code')){location.href='http://localhost:8765/tiktok/retorno'+location.search;}
+if(p.get('code')){const u='http://localhost:8765/tiktok/retorno'+location.search;document.getElementById('ir').href=u;try{location.href=u;}catch(e){}}
 else{document.getElementById('m').textContent='O TikTok não autorizou: '+(p.get('error_description')||p.get('error')||'sem código');}
 </script></body></html>
