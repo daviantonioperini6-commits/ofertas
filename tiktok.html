@@ -1,0 +1,11 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Conectando o TikTok</title>
+<style>body{font-family:system-ui,sans-serif;max-width:520px;margin:40px auto;padding:0 16px;color:#222}
+code{display:block;word-break:break-all;background:#eee;padding:10px;border-radius:8px}</style></head><body>
+<h1>Conectando o TikTok ao robô…</h1>
+<p id="m">Se nada acontecer em alguns segundos, confirme que o robô está aberto neste computador.</p>
+<script>
+const p=new URLSearchParams(location.search);
+if(p.get('code')){location.href='http://localhost:8765/tiktok/retorno'+location.search;}
+else{document.getElementById('m').textContent='O TikTok não autorizou: '+(p.get('error_description')||p.get('error')||'sem código');}
+</script></body></html>
